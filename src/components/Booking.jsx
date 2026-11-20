@@ -15,30 +15,30 @@ export default function Booking() {
   }, [])
 
   return (
-    <section id="booking" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-deep-900 via-ocean-900/30 to-deep-900" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-neon-cyan/5 rounded-full blur-[150px] pointer-events-none" />
-      
-      <div ref={ref} className="max-w-4xl mx-auto relative z-10 reveal">
-        <div className="text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 uppercase tracking-wide">Asegura Tu Descenso</h2>
-          <p className="text-gray-400 text-sm sm:text-base md:text-lg mb-8 sm:mb-12 px-4">¿Listo para vivir la experiencia? Descubre nuestras opciones y prepárate para bucear en el Sistema Arrecifal Veracruzano.</p>
-          
-          <button
-            onClick={() => document.getElementById('experiences').scrollIntoView({ behavior: 'smooth' })}
-            className="group relative inline-flex items-center justify-center px-8 sm:px-12 md:px-16 py-5 sm:py-6 md:py-8 text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-deep-900 bg-neon-cyan rounded-2xl overflow-hidden transition-all duration-500 hover:scale-105 hover:shadow-[0_0_60px_rgba(34,211,238,0.6)] shadow-2xl mx-4"
-          >
-            <span className="absolute w-0 h-0 transition-all duration-700 ease-out bg-white rounded-full group-hover:w-[400px] group-hover:h-[400px] opacity-20" />
-            <span className="relative flex items-center gap-3 sm:gap-4">
-              VER EXPERIENCIAS
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" sm:width="28" md:width="32" height="24" sm:height="28" md:height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-2">
-                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-              </svg>
-            </span>
-          </button>
-          
-          <p className="text-gray-500 text-xs sm:text-sm mt-6 sm:mt-8">Selecciona la experiencia ideal para ti</p>
-        </div>
+    <section id="booking" className="relative overflow-hidden px-4 sm:px-6 md:px-12 py-16 sm:py-20 md:py-28 bg-gradient-to-br from-carly-500 to-carly-600">
+      {/* top wave into the band */}
+      <svg className="absolute -top-px left-0 w-full text-white rotate-180" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0,40 C240,80 480,8 720,32 C960,56 1200,80 1440,40 L1440,0 L0,0 Z" />
+      </svg>
+
+      <div ref={ref} className="max-w-3xl mx-auto relative z-10 reveal text-center">
+        <span className="font-script text-white/90 text-3xl">Asegura tu descenso</span>
+        <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-1 mb-4">¿Lista o listo para vivirlo?</h2>
+        <p className="text-white/80 text-sm sm:text-base md:text-lg mb-9 px-4">
+          Elige tu opción y prepárate para bucear en el Sistema Arrecifal Veracruzano. Anticipo del 25% por transferencia; fechas sujetas a disponibilidad.
+        </p>
+
+        <button
+          onClick={() => document.getElementById('experiences').scrollIntoView({ behavior: 'smooth' })}
+          className="group inline-flex items-center justify-center gap-3 px-10 sm:px-14 py-5 sm:py-6 text-lg sm:text-xl font-display font-semibold text-carly-700 bg-white rounded-full shadow-sticker-lg hover:-translate-y-0.5 transition-all"
+        >
+          Ver experiencias
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="text-coral transition-transform group-hover:translate-x-1">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+
+        <p className="text-white/70 text-xs sm:text-sm mt-7">Selecciona la experiencia ideal para ti</p>
       </div>
     </section>
   )

@@ -1,7 +1,34 @@
 import { useEffect, useState } from 'react'
 
+const links = [
+  { href: '#experiences', label: 'Experiencias' },
+  { href: '#tienda', label: 'Tienda' },
+  { href: '#gallery', label: 'Sobre mí' },
+  { href: '#faq', label: 'Preguntas' },
+]
+
+/* Full Carly logo (mask + lettering) — recolored to currentColor via CSS mask */
+function LogoMark({ className = '' }) {
+  return (
+    <span
+      className={`block w-[80px] h-16 md:w-[88px] md:h-[68px] bg-current ${className}`}
+      style={{
+        WebkitMaskImage: 'url(/assets/brand/carly-logo.webp)',
+        maskImage: 'url(/assets/brand/carly-logo.webp)',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+        WebkitMaskSize: 'contain',
+        maskSize: 'contain',
+        WebkitMaskPosition: 'center',
+        maskPosition: 'center',
+      }}
+    />
+  )
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -9,44 +36,68 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const go = (href) => {
+    setOpen(false)
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  // Over the dark hero the nav is white; once scrolled it becomes a light glass bar.
+  const onLight = scrolled || open
+  const linkColor = onLight ? 'text-ink/70 hover:text-carly-500' : 'text-white/85 hover:text-white'
+
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 border-b ${
-        scrolled ? 'glass-panel border-white/10' : 'border-transparent'
+      className={`fixed w-full z-50 transition-all duration-300 py-3 px-5 md:px-12 ${
+        onLight ? 'glass-panel shadow-sticker' : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <a href="#" className="flex items-center gap-2 group">
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-neon-cyan group-hover:rotate-12 transition-transform">
-            <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6-3.56 0-7.56-2.54-8.5-6Z"/>
-            <path d="M18 12v.5"/>
-            <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/>
-            <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>
-            <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/>
-            <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/>
-          </svg>
-          <span className="text-xl font-bold tracking-widest uppercase">
-            Carly<span className="text-neon-cyan neon-text-cyan">UnderWater</span>
+        <a href="#" aria-label="Carly Underwater — inicio" onClick={(e) => { e.preventDefault(); setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="flex items-center group">
+          <span className={`transition-transform group-hover:-rotate-3 ${onLight ? 'text-carly-600' : 'text-white'}`}>
+            <LogoMark />
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
-          <a href="#experiences" className="text-gray-300 hover:text-white transition-colors">Experiencias</a>
-          <a href="#gallery" className="text-gray-300 hover:text-white transition-colors">Galería</a>
-          <a href="#faq" className="text-gray-300 hover:text-white transition-colors">Preguntas</a>
+        <div className="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} onClick={(e) => { e.preventDefault(); go(l.href) }} className={`transition-colors ${linkColor}`}>
+              {l.label}
+            </a>
+          ))}
           <button
-            onClick={() => document.getElementById('booking').scrollIntoView()}
-            className="glass-panel px-6 py-2 rounded-full border border-neon-cyan/30 text-neon-cyan hover:bg-neon-cyan/10 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] transition-all"
+            onClick={() => go('#booking')}
+            className="px-6 py-2.5 rounded-full font-display font-semibold text-white bg-carly-500 hover:bg-carly-600 shadow-sticker hover:-translate-y-0.5 transition-all"
           >
-            Reservar Buceo
+            Reservar
           </button>
         </div>
 
-        <button className="md:hidden text-white">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+        <button
+          className={`md:hidden p-1 ${onLight ? 'text-ink' : 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]'}`}
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {open
+              ? <><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></>
+              : <><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></>}
           </svg>
         </button>
+      </div>
+
+      {/* Mobile dropdown */}
+      <div className={`md:hidden overflow-hidden transition-all duration-300 ${open ? 'max-h-96 mt-3' : 'max-h-0'}`}>
+        <div className="flex flex-col gap-1 pb-2">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} onClick={(e) => { e.preventDefault(); go(l.href) }} className="py-2.5 px-2 rounded-xl font-semibold text-ink/80 hover:bg-carly-50 transition-colors">
+              {l.label}
+            </a>
+          ))}
+          <button onClick={() => go('#booking')} className="mt-1 py-3 rounded-full font-display font-semibold text-white bg-carly-500 shadow-sticker">
+            Reservar
+          </button>
+        </div>
       </div>
     </nav>
   )

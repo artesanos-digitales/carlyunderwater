@@ -61,7 +61,7 @@ const results = {
     match: 95,
     description: '¡Tu primera inmersión te espera! Vive la experiencia de respirar bajo el agua por primera vez. Una mañana inolvidable en el Sistema Arrecifal Veracruzano.',
     highlights: ['Sin experiencia necesaria', 'Solo una mañana (~6 horas)', 'Equipo completo incluido', 'Fotografías / video bajo el agua'],
-    color: 'from-neon-cyan to-blue-500'
+    color: 'from-carly-400 to-carly-600'
   },
   junior: {
     title: 'Paquete cumpleañero',
@@ -70,7 +70,7 @@ const results = {
     match: 92,
     description: 'Celebra una ocasión especial bajo el agua con una experiencia divertida, segura y llena de recuerdos.',
     highlights: ['Buceo y snorkel', 'Cartel de cumpleaños', 'Pastel con velita de buzo / buza', 'Fotografías y video'],
-    color: 'from-purple-500 to-pink-500'
+    color: 'from-coral to-coral-deep'
   },
   openwater: {
     title: 'Open Water Diver',
@@ -79,7 +79,7 @@ const results = {
     match: 88,
     description: 'Tu paso hacia la certificación internacional completa. Desbloquea el acceso a bucear hasta 18 metros en cualquier parte del mundo, de por vida.',
     highlights: ['5 clases teóricas en línea', '4 días de buceo en mar', 'Fotografías y videos', 'Certificación y trámites'],
-    color: 'from-orange-500 to-red-500'
+    color: 'from-carly-500 to-carly-navy'
   },
   scubadiver: {
     title: 'Open Water Diver',
@@ -88,11 +88,11 @@ const results = {
     match: 90,
     description: 'Obtén tu certificación con un programa que combina clases teóricas, buceo en alberca y prácticas en el Sistema Arrecifal Veracruzano.',
     highlights: ['5 clases teóricas en línea', '2 días de mar y 2 de alberca', 'Fotografías y videos', 'Certificación y trámites'],
-    color: 'from-neon-lime to-green-500'
+    color: 'from-carly-300 to-carly-500'
   }
 }
 
-export default function quiz() {
+export default function Quiz() {
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [scores, setScores] = useState({ scuba: 0, junior: 0, openwater: 0, scubadiver: 0 })
   const [showResult, setShowResult] = useState(false)
@@ -151,101 +151,83 @@ export default function quiz() {
   const progress = ((currentQuestion + 1) / questions.length) * 100
 
   return (
-    <section id="quiz" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 relative overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-deep-900 via-ocean-900/50 to-deep-900" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-neon-cyan/5 rounded-full blur-[150px] pointer-events-none" />
-      
+    <section id="quiz" className="py-14 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 relative overflow-hidden bg-carly-50">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-carly-200/40 rounded-full blur-[150px] pointer-events-none" />
+
       <div ref={ref} className="max-w-3xl mx-auto relative z-10 reveal">
         {/* Header */}
-        <div className="text-center mb-6 sm:mb-8 md:mb-12 px-2">
-          <div className="inline-flex items-center gap-2 glass-panel px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-mono text-neon-cyan mb-3 sm:mb-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-pulse">
-              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
-            </svg>
-            TEST DE BUCEO
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">Descubre Tu Experiencia Ideal</h2>
-          <p className="text-gray-400 text-sm sm:text-base md:text-lg">Responde 5 preguntas y te recomendaremos la inmersión perfecta para ti.</p>
+        <div className="text-center mb-8 md:mb-12 px-2">
+          <span className="kicker text-2xl">Ayúdame a elegir</span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink mt-1 mb-3">Descubre tu experiencia ideal</h2>
+          <p className="text-ink/60 text-sm sm:text-base md:text-lg">Responde 5 preguntas y te recomendaremos la inmersión perfecta para ti.</p>
         </div>
 
         {/* Quiz Card */}
-        <div className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-12 border border-white/10 shadow-2xl shadow-black/50">
+        <div className="bg-white rounded-blob p-5 sm:p-6 md:p-8 lg:p-12 ring-1 ring-carly-100 shadow-sticker-lg">
           {!quizStarted ? (
             /* Welcome Screen */
             <div className="text-center py-4 sm:py-8">
-              <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full bg-gradient-to-br from-neon-cyan/20 to-blue-500/20 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" sm:width="40" height="32" sm:height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-neon-cyan">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-carly-100 flex items-center justify-center">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-carly-500">
                   <path d="M2 12h20"/><path d="M12 2v20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m4.93 19.07 14.14-14.14"/><circle cx="12" cy="12" r="3"/>
                 </svg>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">¿Listo para bucear?</h3>
-              <p className="text-gray-400 mb-6 sm:mb-8 max-w-md mx-auto text-sm sm:text-base">
-                En menos de 2 minutos, analizaremos tu experiencia, objetivos y preferencias para encontrar la experiencia de buceo perfecta para ti.
+              <h3 className="font-display font-semibold text-2xl text-ink mb-3">¿Listo para bucear?</h3>
+              <p className="text-ink/60 mb-8 max-w-md mx-auto text-sm sm:text-base">
+                En menos de 2 minutos analizamos tu experiencia, objetivos y preferencias para encontrar la experiencia de buceo perfecta para ti.
               </p>
-              <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-6 sm:mb-8">
-                <div className="glass-panel px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm">
-                  <span className="text-neon-cyan">⏱</span> 2 minutos
-                </div>
-                <div className="glass-panel px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm">
-                  <span className="text-neon-cyan">📋</span> 5 preguntas
-                </div>
-                <div className="glass-panel px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm">
-                  <span className="text-neon-cyan">🎯</span> Recomendación precisa
-                </div>
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+                <div className="bg-carly-50 ring-1 ring-carly-100 px-4 py-2 rounded-full text-sm text-ink/70"><span className="text-coral">⏱</span> 2 minutos</div>
+                <div className="bg-carly-50 ring-1 ring-carly-100 px-4 py-2 rounded-full text-sm text-ink/70"><span className="text-coral">📋</span> 5 preguntas</div>
+                <div className="bg-carly-50 ring-1 ring-carly-100 px-4 py-2 rounded-full text-sm text-ink/70"><span className="text-coral">🎯</span> Recomendación precisa</div>
               </div>
               <button
                 onClick={() => setQuizStarted(true)}
-                className="group relative inline-flex items-center justify-center px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-base font-semibold text-deep-900 bg-neon-cyan rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.5)]"
+                className="group inline-flex items-center justify-center gap-2 px-10 py-4 text-base font-display font-semibold text-white bg-coral rounded-full shadow-sticker hover:bg-coral-deep hover:-translate-y-0.5 transition-all"
               >
-                <span className="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10" />
-                <span className="relative flex items-center gap-2">
-                  COMENZAR TEST
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" sm:width="20" height="16" sm:height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
-                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                  </svg>
-                </span>
+                Comenzar test
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
               </button>
             </div>
           ) : showResult ? (
             /* Result Screen */
             <div className="text-center py-4">
-              <div className={`inline-flex items-center justify-center w-20 sm:w-24 h-20 sm:h-24 rounded-full bg-gradient-to-br ${resultData.color} mb-4 sm:mb-6 shadow-lg`}>
-                <span className="text-2xl sm:text-3xl font-bold text-deep-900">{resultData.match}%</span>
+              <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br ${resultData.color} mb-6 shadow-sticker`}>
+                <span className="font-display text-3xl font-bold text-white">{resultData.match}%</span>
               </div>
-              
-              <span className="inline-block glass-panel px-3 sm:px-4 py-1 rounded-full text-[10px] sm:text-xs font-mono text-neon-cyan mb-3 sm:mb-4">
-                TU MEJOR OPCIÓN
-              </span>
-              
-              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2">{resultData.title}</h3>
-              <div className="flex items-center justify-center gap-2 sm:gap-4 mb-4 sm:mb-6">
-                <span className="text-lg sm:text-xl md:text-2xl font-bold text-neon-cyan">{resultData.price}</span>
-                <span className="text-gray-400">•</span>
-                <span className="text-gray-400 text-sm sm:text-base">{resultData.level}</span>
+
+              <div className="mb-3"><span className="kicker text-xl">Tu mejor opción</span></div>
+
+              <h3 className="font-display font-semibold text-2xl md:text-3xl text-ink mb-2">{resultData.title}</h3>
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <span className="font-display text-xl md:text-2xl font-bold text-carly-500">{resultData.price}</span>
+                <span className="text-ink/30">•</span>
+                <span className="text-ink/50 text-sm sm:text-base">{resultData.level}</span>
               </div>
-              
-              <p className="text-gray-300 mb-6 sm:mb-8 max-w-lg mx-auto text-sm sm:text-base px-2">{resultData.description}</p>
-              
-              <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-6 sm:mb-8">
+
+              <p className="text-ink/70 mb-8 max-w-lg mx-auto text-sm sm:text-base px-2">{resultData.description}</p>
+
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-8 text-left">
                 {resultData.highlights.map((highlight, i) => (
-                  <div key={i} className="glass-panel p-2 sm:p-3 rounded-xl border border-white/5">
-                    <span className="text-neon-cyan text-xs sm:text-sm">✓</span>
-                    <p className="text-[10px] sm:text-xs text-gray-300 mt-1">{highlight}</p>
+                  <div key={i} className="bg-carly-50 ring-1 ring-carly-100 p-3 rounded-xl flex items-start gap-2">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-carly-500 shrink-0 mt-0.5"><path d="M20 6 9 17l-5-5"/></svg>
+                    <p className="text-[11px] sm:text-xs text-ink/75">{highlight}</p>
                   </div>
                 ))}
               </div>
-              
+
               <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 justify-center">
                 <button
                   onClick={() => document.getElementById('booking').scrollIntoView({ behavior: 'smooth' })}
-                  className="px-6 sm:px-8 py-3 bg-neon-cyan text-deep-900 font-bold rounded-full hover:shadow-[0_0_25px_rgba(34,211,238,0.5)] transition-all text-sm sm:text-base"
+                  className="px-8 py-3 bg-coral text-white font-display font-semibold rounded-full shadow-sticker hover:bg-coral-deep transition-all text-sm sm:text-base"
                 >
-                  Reservar Ahora
+                  Reservar ahora
                 </button>
                 <button
                   onClick={resetQuiz}
-                  className="px-6 sm:px-8 py-3 glass-panel text-white rounded-full border border-white/20 hover:bg-white/10 transition-all text-sm sm:text-base"
+                  className="px-8 py-3 bg-white text-ink/70 font-semibold rounded-full ring-2 ring-carly-100 hover:ring-carly-300 transition-all text-sm sm:text-base"
                 >
                   Hacer el test de nuevo
                 </button>
@@ -255,62 +237,56 @@ export default function quiz() {
             /* Question Screen */
             <>
               {/* Progress */}
-              <div className="mb-6 sm:mb-8">
+              <div className="mb-8">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs sm:text-sm text-gray-400">Pregunta {currentQuestion + 1} de {questions.length}</span>
-                  <span className="text-xs sm:text-sm text-neon-cyan font-mono">{Math.round(progress)}%</span>
+                  <span className="text-xs sm:text-sm text-ink/50">Pregunta {currentQuestion + 1} de {questions.length}</span>
+                  <span className="text-xs sm:text-sm text-carly-500 font-display font-semibold">{Math.round(progress)}%</span>
                 </div>
-                <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                <div className="w-full h-2.5 bg-carly-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-neon-cyan to-blue-500 transition-all duration-500 rounded-full"
+                    className="h-full bg-gradient-to-r from-carly-400 to-carly-600 transition-all duration-500 rounded-full"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
               </div>
 
               {/* Question */}
-              <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold mb-6 sm:mb-8 text-center px-2">
+              <h3 className="font-display font-semibold text-lg sm:text-xl lg:text-2xl text-ink mb-8 text-center px-2">
                 {questions[currentQuestion].question}
               </h3>
 
               {/* Options */}
-              <div className="space-y-2 sm:space-y-4">
+              <div className="space-y-2 sm:space-y-3">
                 {questions[currentQuestion].options.map((option, i) => (
                   <button
                     key={i}
                     onClick={() => handleAnswer(option)}
                     disabled={selectedOption !== null}
-                    className={`w-full p-3 sm:p-4 text-left rounded-xl border transition-all duration-300 ${
+                    className={`w-full p-3 sm:p-4 text-left rounded-2xl border transition-all duration-300 ${
                       selectedOption === option
-                        ? 'bg-neon-cyan/20 border-neon-cyan text-white scale-[1.02]'
-                        : 'glass-panel border-white/10 hover:border-white/30 hover:bg-white/5'
+                        ? 'bg-carly-50 border-carly-400 scale-[1.02]'
+                        : 'bg-white border-carly-100 hover:border-carly-300 hover:bg-carly-50/60'
                     } ${selectedOption !== null && selectedOption !== option ? 'opacity-50' : ''}`}
                   >
-                    <span className="flex items-center gap-2 sm:gap-3">
-                      <span className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold transition-colors shrink-0 ${
-                        selectedOption === option
-                          ? 'bg-neon-cyan text-deep-900'
-                          : 'bg-white/10 text-gray-400'
+                    <span className="flex items-center gap-3">
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-display font-bold transition-colors shrink-0 ${
+                        selectedOption === option ? 'bg-carly-500 text-white' : 'bg-carly-100 text-carly-600'
                       }`}>
                         {String.fromCharCode(65 + i)}
                       </span>
-                      <span className="text-xs sm:text-sm">{option.text}</span>
+                      <span className="text-xs sm:text-sm text-ink/80">{option.text}</span>
                     </span>
                   </button>
                 ))}
               </div>
 
               {/* Navigation dots */}
-              <div className="flex justify-center gap-2 mt-6 sm:mt-8">
+              <div className="flex justify-center gap-2 mt-8">
                 {questions.map((_, i) => (
                   <div
                     key={i}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      i === currentQuestion
-                        ? 'w-6 sm:w-8 bg-neon-cyan'
-                        : i < currentQuestion
-                        ? 'bg-neon-cyan/50'
-                        : 'bg-white/20'
+                    className={`h-2 rounded-full transition-all ${
+                      i === currentQuestion ? 'w-7 bg-carly-500' : i < currentQuestion ? 'w-2 bg-carly-300' : 'w-2 bg-carly-100'
                     }`}
                   />
                 ))}
@@ -321,21 +297,21 @@ export default function quiz() {
 
         {/* Trust indicators */}
         {!showResult && quizStarted && (
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mt-6 sm:mt-8 text-xs sm:text-sm text-gray-500">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mt-8 text-xs sm:text-sm text-ink/45">
             <div className="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-neon-cyan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-carly-500">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
               </svg>
               Respuestas privadas
             </div>
             <div className="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-neon-cyan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-carly-500">
                 <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
               </svg>
               Menos de 2 min
             </div>
             <div className="flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" sm:width="16" height="14" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-neon-cyan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-carly-500">
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
               </svg>
               +2,000 buzos

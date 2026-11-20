@@ -2,13 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --carly-blue: #3a8498;
+  --carly-blue-2: #63b0c0;
+  --deep-navy: #1f3a44;
+  --foam: #eef5f3;
+  --sand: #f6ead3;
+  --coral: #ef8a84;
+  --pink: #e8669a;
+  --ink: #2b4a54;
+}
+
 body {
-  background-color: #020617;
-  color: #f8fafc;
+  background-color: var(--foam);
+  color: var(--ink);
   overflow-x: hidden;
   margin: 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Nunito', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 #root {
@@ -26,23 +38,42 @@ body {
   box-sizing: border-box;
 }
 
+/* Frosted card on a light background — soft, not neon */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(58, 132, 152, 0.14);
 }
 
-.neon-text-cyan {
-  text-shadow: 0 0 10px rgba(34,211,238,0.5), 0 0 20px rgba(34,211,238,0.3);
+/* Handwritten kicker label */
+.kicker {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  color: var(--carly-blue);
+  letter-spacing: 0.01em;
+}
+
+/* Hand-drawn wave divider: place a <div class="wave-divider"> between sections */
+.wave-divider {
+  height: 48px;
+  width: 100%;
+  background-repeat: repeat-x;
+  background-size: 120px 48px;
+  background-position: center;
+}
+.wave-divider--blue {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48' viewBox='0 0 120 48'%3E%3Cpath d='M0 28 C 20 10, 40 10, 60 28 S 100 46, 120 28' fill='none' stroke='%233a8498' stroke-width='3' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E");
 }
 
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* Subtle floating bubbles (used as a light accent, not the whole mood) */
 .bubble {
   position: absolute;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(58, 132, 152, 0.12);
+  border: 1px solid rgba(58, 132, 152, 0.18);
   border-radius: 50%;
   bottom: -20px;
   animation: rise infinite ease-in;
@@ -50,24 +81,12 @@ body {
 
 @keyframes rise {
   0%   { transform: translateY(0) scale(1); opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { transform: translateY(-1000px) scale(1.5); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-900px) scale(1.4); opacity: 0; }
 }
 
-.form-step {
-  display: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.form-step.active {
-  display: block;
-  animation: fadeIn 0.5s ease forwards;
-}
-@keyframes fadeIn {
-  to { opacity: 1; }
-}
-
+/* Scroll-in reveal (driven by IntersectionObserver in components) */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -78,31 +97,19 @@ body {
   transform: translateY(0);
 }
 
+/* Date picker tinted to brand blue */
 ::-webkit-calendar-picker-indicator {
-  filter: invert(65%) sepia(90%) saturate(500%) hue-rotate(160deg) brightness(100%);
+  filter: invert(46%) sepia(30%) saturate(680%) hue-rotate(150deg) brightness(88%);
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
   transition: all 0.2s ease;
 }
-
 ::-webkit-calendar-picker-indicator:hover {
-  filter: invert(65%) sepia(90%) saturate(500%) hue-rotate(160deg) brightness(120%);
-  background-color: rgba(34, 211, 238, 0.1);
-}
-
-/* Firefox date input styling */
-input[type="date"]::-moz-calendar-picker-indicator {
-  filter: invert(65%) sepia(90%) saturate(500%) hue-rotate(160deg);
+  background-color: rgba(47, 127, 228, 0.1);
 }
 
 ::selection {
-  background-color: #22d3ee;
-  color: #020617;
-}
-
-/* Remove white background from logo image */
-.navbar-logo {
-  background-color: transparent !important;
-  mix-blend-mode: multiply;
+  background-color: var(--carly-blue);
+  color: #ffffff;
 }
