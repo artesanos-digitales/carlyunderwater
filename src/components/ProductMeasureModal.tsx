@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronLeft, ChevronRight, Minus, Plus, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Minus, Plus, RotateCw, X } from "lucide-react";
 import { SwimwearProduct, formatMXN } from "@/data/catalog";
 import { useCart } from "@/context/CartContext";
 import {
@@ -80,6 +80,7 @@ export default function ProductMeasureModal({
   const { addItem } = useCart();
   const [imgIdx, setImgIdx] = useState(0);
   const [studioPreviewSrc, setStudioPreviewSrc] = useState<string | null>(null);
+  const [studioFlipped, setStudioFlipped] = useState(false);
   const [printId, setPrintId] = useState("");
   const [qty, setQty] = useState(1);
   const [activeMeasure, setActiveMeasure] = useState<MeasureField | null>("busto");
@@ -109,6 +110,7 @@ export default function ProductMeasureModal({
       setStudioPreviewSrc(
         initialPrintId ? product.studioImages?.[initialPrintId] ?? null : null
       );
+      setStudioFlipped(false);
       setPrintId(
         product.prints.some((p) => p.id === targetPrint)
           ? targetPrint
@@ -174,6 +176,14 @@ export default function ProductMeasureModal({
   };
 
   const currentPhoto = product?.gallery[imgIdx];
+  const backStudioSrc = printId ? product?.studioBackImages?.[printId] : undefined;
+  const frontStudioSrc = printId ? product?.studioImages?.[printId] : undefined;
+  const canFlipStudio = Boolean(studioPreviewSrc && frontStudioSrc && backStudioSrc);
+  const displayedStudioSrc =
+    canFlipStudio && studioFlipped && backStudioSrc
+      ? backStudioSrc
+      : studioPreviewSrc;
+  const isContainPhoto = Boolean(displayedStudioSrc || currentPhoto?.fit === "contain");
 
   return (
     <AnimatePresence>
@@ -213,16 +223,16 @@ export default function ProductMeasureModal({
               <div className="lg:col-span-5 flex flex-col">
                 <div
                   className={`relative aspect-[4/4.3] rounded-2xl overflow-hidden ${
-                    studioPreviewSrc
+                    isContainPhoto
                       ? "bg-white border border-[#E7E7E7]"
                       : "bg-[#EEF7F9]"
                   }`}
                 >
                   <AnimatePresence mode="wait">
-                    {studioPreviewSrc ? (
+                    {displayedStudioSrc ? (
                       <motion.img
-                        key={studioPreviewSrc}
-                        src={studioPreviewSrc}
+                        key={displayedStudioSrc}
+                        src={displayedStudioSrc}
                         alt={`${product.name} · vista de diseño`}
                         initial={{ opacity: 0.25, scale: 0.97 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -240,15 +250,38 @@ export default function ProductMeasureModal({
                         exit={{ opacity: 0.35 }}
                         transition={{ duration: 0.25 }}
                         style={{ objectPosition: currentPhoto.objectPosition }}
-                        className="w-full h-full object-cover"
+                        className={
+                          currentPhoto.fit === "contain"
+                            ? "w-full h-full object-contain p-5"
+                            : "w-full h-full object-cover"
+                        }
                       />
                     )}
                   </AnimatePresence>
 
-                  {studioPreviewSrc && (
+                  {displayedStudioSrc && (
                     <span className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-[#0E7C8D] text-white text-[10px] font-heading font-semibold uppercase tracking-[0.16em] shadow-xs">
-                      Vista del diseño
+                      {canFlipStudio
+                        ? studioFlipped
+                          ? "Vista 180° · Cruce"
+                          : "Vista frontal · Banda lisa"
+                        : "Vista del diseño"}
                     </span>
+                  )}
+
+                  {canFlipStudio && (
+                    <button
+                      type="button"
+                      onClick={() => setStudioFlipped((v) => !v)}
+                      className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0F354D]/90 hover:bg-[#0E7C8D] text-white text-[11px] font-heading font-semibold uppercase tracking-[0.12em] shadow-md transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                    >
+                      <RotateCw className="size-3.5" />
+                      <span>
+                        {studioFlipped
+                          ? "Voltear 180° · Ver frente"
+                          : "Voltear 180° · Ver cruce"}
+                      </span>
+                    </button>
                   )}
 
                   {product.gallery.length > 1 && (
@@ -257,6 +290,7 @@ export default function ProductMeasureModal({
                         type="button"
                         onClick={() => {
                           setStudioPreviewSrc(null);
+                          setStudioFlipped(false);
                           setImgIdx((i) =>
                             i === 0 ? product.gallery.length - 1 : i - 1
                           );
@@ -270,6 +304,7 @@ export default function ProductMeasureModal({
                         type="button"
                         onClick={() => {
                           setStudioPreviewSrc(null);
+                          setStudioFlipped(false);
                           setImgIdx((i) => (i + 1) % product.gallery.length);
                         }}
                         aria-label="Siguiente foto"
@@ -289,20 +324,29 @@ export default function ProductMeasureModal({
                       type="button"
                       onClick={() => {
                         setStudioPreviewSrc(null);
+                        setStudioFlipped(false);
                         setImgIdx(i);
                       }}
                       aria-label={`Ver foto ${i + 1}`}
                       className={`size-13 rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-150 cursor-pointer ${
+                        photo.fit === "contain" ? "bg-white p-1" : ""
+                      } ${
                         !studioPreviewSrc && i === imgIdx
                           ? "border-[#0E7C8D] scale-105 shadow-sm"
-                          : "border-transparent opacity-70 hover:opacity-100"
+                          : photo.fit === "contain"
+                            ? "border-[#E7E7E7] opacity-85 hover:opacity-100"
+                            : "border-transparent opacity-70 hover:opacity-100"
                       }`}
                     >
                       <img
                         src={photo.src}
                         alt=""
                         style={{ objectPosition: photo.objectPosition }}
-                        className="w-full h-full object-cover"
+                        className={
+                          photo.fit === "contain"
+                            ? "w-full h-full object-contain"
+                            : "w-full h-full object-cover"
+                        }
                       />
                     </button>
                   ))}
@@ -339,6 +383,7 @@ export default function ProductMeasureModal({
                         type="button"
                         onClick={() => {
                           setPrintId("puntos-oceano");
+                          setStudioFlipped(false);
                           setStudioPreviewSrc(
                             product.studioImages?.["puntos-oceano"] ?? null
                           );
@@ -349,11 +394,16 @@ export default function ProductMeasureModal({
                             : "border-transparent hover:border-[#4FA0B2]"
                         }`}
                       >
-                        <div className="aspect-[4/3] overflow-hidden bg-white p-2">
+                        <div className="relative aspect-[4/3] overflow-hidden bg-white p-2">
+                          <img
+                            src="/assets/studio/nerea-azul-puntos-lisa.webp"
+                            alt="Nerea Diseño azul"
+                            className="w-full h-full object-contain transition-all duration-300 group-hover:opacity-0 group-hover:scale-106"
+                          />
                           <img
                             src="/assets/studio/nerea-azul-puntos.webp"
-                            alt="Nerea Diseño azul"
-                            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-106"
+                            alt="Nerea Diseño azul · vista 180° con cruce"
+                            className="pointer-events-none absolute inset-0 w-full h-full object-contain p-2 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:scale-106"
                           />
                         </div>
                         <div className="px-2.5 py-1.5 bg-white flex items-center justify-between gap-1">
@@ -372,6 +422,7 @@ export default function ProductMeasureModal({
                         type="button"
                         onClick={() => {
                           setPrintId("siluetas-espuma");
+                          setStudioFlipped(false);
                           setStudioPreviewSrc(
                             product.studioImages?.["siluetas-espuma"] ?? null
                           );
@@ -382,11 +433,16 @@ export default function ProductMeasureModal({
                             : "border-transparent hover:border-[#4FA0B2]"
                         }`}
                       >
-                        <div className="aspect-[4/3] overflow-hidden bg-white p-2">
+                        <div className="relative aspect-[4/3] overflow-hidden bg-white p-2">
+                          <img
+                            src="/assets/studio/nerea-blanco-azul-lisa.webp"
+                            alt="Nerea Diseño blanco"
+                            className="w-full h-full object-contain transition-all duration-300 group-hover:opacity-0 group-hover:scale-106"
+                          />
                           <img
                             src="/assets/studio/nerea-blanco-azul.webp"
-                            alt="Nerea Diseño blanco"
-                            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-106"
+                            alt="Nerea Diseño blanco · vista 180° con cruce"
+                            className="pointer-events-none absolute inset-0 w-full h-full object-contain p-2 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:scale-106"
                           />
                         </div>
                         <div className="px-2.5 py-1.5 bg-white flex items-center justify-between gap-1">
@@ -524,6 +580,7 @@ export default function ProductMeasureModal({
                             aria-pressed={selected}
                             onClick={() => {
                               setPrintId(pr.id);
+                              setStudioFlipped(false);
                               const studioSrc = product.studioImages?.[pr.id];
                               if (studioSrc) {
                                 setStudioPreviewSrc(studioSrc);

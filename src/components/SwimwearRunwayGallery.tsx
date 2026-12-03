@@ -11,6 +11,7 @@ export interface StudioPiece {
   printId: "siluetas-espuma" | "puntos-oceano";
   isReversible?: boolean;
   image: string;
+  hoverImage?: string;
 }
 
 /**
@@ -71,9 +72,10 @@ const STUDIO_PIECES: StudioPiece[] = [
     id: "nerea-blanca",
     productId: "nerea",
     name: "Nerea",
-    designLabel: "Diseño blanco",
+    designLabel: "Diseño blanco · Doble uso 180°",
     printId: "siluetas-espuma",
-    image: "/assets/studio/nerea-blanco-azul.webp",
+    image: "/assets/studio/nerea-blanco-azul-lisa.webp",
+    hoverImage: "/assets/studio/nerea-blanco-azul.webp",
   },
   {
     id: "naia-azul",
@@ -82,6 +84,14 @@ const STUDIO_PIECES: StudioPiece[] = [
     designLabel: "Diseño azul",
     printId: "puntos-oceano",
     image: "/assets/studio/naia-azul-puntos.webp",
+  },
+  {
+    id: "naia-blanca",
+    productId: "naia",
+    name: "Naia",
+    designLabel: "Diseño blanco",
+    printId: "siluetas-espuma",
+    image: "/assets/studio/naia-blanco-azul.webp",
   },
   {
     id: "estela-azul",
@@ -96,9 +106,10 @@ const STUDIO_PIECES: StudioPiece[] = [
     id: "nerea-azul",
     productId: "nerea",
     name: "Nerea",
-    designLabel: "Diseño azul",
+    designLabel: "Diseño azul · Doble uso 180°",
     printId: "puntos-oceano",
-    image: "/assets/studio/nerea-azul-puntos.webp",
+    image: "/assets/studio/nerea-azul-puntos-lisa.webp",
+    hoverImage: "/assets/studio/nerea-azul-puntos.webp",
   },
 ];
 
@@ -220,8 +231,23 @@ export default function SwimwearRunwayGallery({ onSelectPiece }: Props) {
                     src={piece.image}
                     alt={`${piece.name} · ${piece.designLabel}`}
                     loading="lazy"
-                    className="w-full h-full object-contain transition-transform duration-700 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.07]"
+                    className={`w-full h-full object-contain transition-all duration-700 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.07] ${
+                      piece.hoverImage ? "group-hover:opacity-0" : ""
+                    }`}
                   />
+                  {piece.hoverImage && (
+                    <img
+                      src={piece.hoverImage}
+                      alt={`${piece.name} · ${piece.designLabel} (vista 180°)`}
+                      loading="lazy"
+                      className="pointer-events-none absolute inset-0 w-full h-full object-contain px-5 py-3 opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:-translate-y-1.5 group-hover:scale-[1.07]"
+                    />
+                  )}
+                  {piece.hoverImage && (
+                    <span className="pointer-events-none absolute bottom-3.5 left-3.5 z-10 bg-[#0F354D]/85 text-white px-2 py-0.5 font-heading text-[9px] font-semibold uppercase tracking-[0.16em] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      180° · Vista con cruce
+                    </span>
+                  )}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-24 h-2.5 rounded-full bg-[#0F354D]/10 blur-sm transition-all duration-500 group-hover:w-20 group-hover:opacity-60"

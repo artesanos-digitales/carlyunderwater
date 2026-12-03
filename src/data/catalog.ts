@@ -21,6 +21,7 @@ export interface ProductPhoto {
   src: string;
   objectPosition: string;
   zoom?: number;
+  fit?: "cover" | "contain";
 }
 
 export interface SwimwearPrintOption {
@@ -46,6 +47,7 @@ export interface SwimwearProduct {
   defaultPrintId?: string;
   printImageIndex?: Record<string, number>;
   studioImages?: Record<string, string>;
+  studioBackImages?: Record<string, string>;
   defaultImage: string;
   defaultPosition: string;
   defaultScale?: number;
@@ -176,11 +178,11 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
     defaultPrintId: "puntos-oceano",
     printImageIndex: {
       "puntos-oceano": 0,   // naia-3.webp (Diseño azul)
-      "siluetas-espuma": 3, // ref-tela-blanca.webp (Referencia Diseño blanco)
+      "siluetas-espuma": 3, // naia-blanco-azul.webp (Diseño blanco)
     },
     studioImages: {
       "puntos-oceano": "/assets/studio/naia-azul-puntos.webp",
-      "siluetas-espuma": "/images/brand/ref-tela-blanca.webp",
+      "siluetas-espuma": "/assets/studio/naia-blanco-azul.webp",
     },
     // Foto 5 solicitada por el usuario como primera vista (espalda con aletas)
     defaultImage: "/assets/products/naia-3.webp",
@@ -192,7 +194,8 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       { src: "/assets/products/naia-3.webp", objectPosition: "50% 70%" },
       { src: "/assets/products/naia-1.webp", objectPosition: "50% 56%" },
       { src: "/assets/products/naia-2.webp", objectPosition: "50% 82%" },
-      { src: "/images/brand/ref-tela-blanca.webp", objectPosition: "50% 50%" },
+      { src: "/assets/studio/naia-blanco-azul.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/naia-azul-puntos.webp", objectPosition: "50% 50%", fit: "contain" },
     ],
     tagline: "Para sentir el mar cerquita de la piel.",
     description:
@@ -319,6 +322,10 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       "puntos-oceano": 2,   // nerea-2.webp (Diseño azul)
     },
     studioImages: {
+      "siluetas-espuma": "/assets/studio/nerea-blanco-azul-lisa.webp",
+      "puntos-oceano": "/assets/studio/nerea-azul-puntos-lisa.webp",
+    },
+    studioBackImages: {
       "siluetas-espuma": "/assets/studio/nerea-blanco-azul.webp",
       "puntos-oceano": "/assets/studio/nerea-azul-puntos.webp",
     },
@@ -330,12 +337,16 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       { src: "/assets/products/nerea-3.webp", objectPosition: "50% 26%" },
       { src: "/assets/products/nerea-1.webp", objectPosition: "50% 44%" },
       { src: "/assets/products/nerea-2.webp", objectPosition: "50% 34%" },
+      { src: "/assets/studio/nerea-azul-puntos-lisa.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/nerea-azul-puntos.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/nerea-blanco-azul-lisa.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/nerea-blanco-azul.webp", objectPosition: "50% 50%", fit: "contain" },
     ],
     tagline: "Un toque de mar para acompañar tus aventuras.",
     description:
-      "Un toque de mar para acompañar tus aventuras. Complementa tu traje favorito y ayuda a mantener el cabello lejos del rostro.",
+      "Un toque de mar para acompañar tus aventuras. Complementa tu traje favorito y úsala con su banda ancha lisa al frente o voltéala 180° para llevar el cruce.",
     features: [
-      "Diseño de banda ancha.",
+      "Doble uso al girarla 180°: banda ancha lisa al frente o vista con cruce.",
       "Disponible en ambos estampados de tiburón ballena.",
       "Combínala con cualquiera de nuestros trajes.",
     ],
