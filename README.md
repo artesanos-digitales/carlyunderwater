@@ -1,24 +1,30 @@
-# React + Vite
+# CarlyUnderWater 2.0
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio web a la medida para **CarlyUnderWater** — tienda en línea de trajes de baño confeccionados a la medida inspirados en el tiburón ballena y experiencias privadas de buceo en el Sistema Arrecifal Veracruzano (Veracruz y Boca del Río, México).
 
-Currently, two official plugins are available:
+## Características principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Hero inmersivo 50/50** con video en loop de mantarraya y cápsula dual de acceso rápido (*Trajes de Baño* / *Paquetes de Buceo*).
+- **Catálogo de trajes a la medida** (*Galatea, Altea, Naia, Calipso, Estela doble vista* y diadema *Nerea*) con tarjetas interactivas en hover, galería calibrada y guía interactiva de la sirena para capturar **busto, cintura, cadera y altura**.
+- **Carrito persistente inferior + modal de 2 columnas** con desglose de productos, medidas capturadas, cambio de estampado y envío directo de pedido formateado por **WhatsApp**.
+- **Experiencia de buceo *frame-by-frame* al hacer scroll** (GSAP `ScrollTrigger` + Lenis) y **4 paquetes de buceo** con videos reales submarinos y modal rápido de reserva por WhatsApp.
+- **Sobre Carly** con galería interactiva `GridMotion`, integración de Instagram/TikTok, acordeón animado de envíos/cambios/cuidados y **footer ilustrado de atardecer costero**.
 
-## React Compiler
+## Stack técnico
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Next.js 15** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS v4**
+- **GSAP (`ScrollTrigger`)**, **Lenis** y **Framer Motion**
 
-## Expanding the ESLint configuration
+## Desarrollo local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
 
-_Deployed automatically to carlyunderwater.com.mx on every push to main (Dokploy on el-horno)._ 
+Abre `http://localhost:3000` en tu navegador.
 
-## Deployment
+## Edición rápida de contenido
 
-Auto-deployed to Dokploy (el-horno) on every push to `main`.
-
-Pipeline: GitHub push webhook → `https://deploy.carlyunderwater.com.mx/api/deploy/<token>` → Dokploy build (Dockerfile) → Swarm service `carlyunderwater-l3blm3`.
+Todos los precios, descripciones, estampados, videos, paquetes de buceo, número de WhatsApp y enlaces sociales se encuentran centralizados en `src/data/catalog.ts`.

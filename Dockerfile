@@ -7,13 +7,20 @@ ENV NODE_OPTIONS=--dns-result-order=ipv4first
 ENV NPM_CONFIG_FETCH_RETRIES=5
 ENV NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=20000
 ENV NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT=120000
+ENV NEXT_TELEMETRY_DISABLED=1
+ARG NEXT_PUBLIC_SITE_URL=https://carlyunderwater.com.mx
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 COPY package.json package-lock.json ./
-RUN npm ci --include=optional --ignore-scripts --no-audit --no-fund
+RUN npm ci --include=optional --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM nginx:alpine
-COPY --from=build /app/dist /usr/share/nginx/html
-RUN printf 'server {\n  listen 80;\n  root /usr/share/nginx/html;\n  index index.html;\n  location / { try_files $uri $uri/ /index.html; }\n}\n' > /etc/nginx/conf.d/default.conf
+FROM node:22-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=80
+ENV HOSTNAME=0.0.0.0
+COPY --from=build /app ./
 EXPOSE 80
-CMD ["nginx","-g","daemon off;"]
+CMD ["npm", "start"]
