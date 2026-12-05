@@ -1,28 +1,44 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 /**
- * Full-HD Horizontal Reef Video Showcase ("Descubre el Sistema Arrecifal Veracruzano")
+ * Responsive Lazy-Loaded Horizontal Reef Video Showcase
+ * ("Descubre el Sistema Arrecifal Veracruzano")
+ * - Downloads 0 video bytes until scrolled within 350px of the viewport.
+ * - Serves 960x540 mobile stream on phones (<768px) and 1280x720 HD on desktop.
  */
 export default function OceanComparisonSlider() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [videoSrc, setVideoSrc] = useState(
+    "/assets/videos/arrecife-veracruz-hd.mp4?v=15-opt"
+  );
 
   useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (isMobile) {
+      setVideoSrc("/assets/videos/arrecife-veracruz-mobile.mp4?v=15-opt");
+    }
+  }, []);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.play().catch(() => {});
+          setShouldLoad(true);
+          videoRef.current?.play().catch(() => {});
         } else {
-          el.pause();
+          videoRef.current?.pause();
         }
       },
-      { threshold: 0.15 }
+      { rootMargin: "350px", threshold: 0.05 }
     );
-    observer.observe(el);
+    observer.observe(container);
     return () => observer.disconnect();
   }, []);
 
@@ -41,8 +57,9 @@ export default function OceanComparisonSlider() {
           </h2>
         </motion.div>
 
-        {/* Full-HD 16:9 Horizontal Video Frame */}
+        {/* Responsive 16:9 Horizontal Video Frame with Instant WebP Poster */}
         <motion.div
+          ref={containerRef}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
@@ -51,19 +68,16 @@ export default function OceanComparisonSlider() {
         >
           <video
             ref={videoRef}
-            autoPlay
+            autoPlay={shouldLoad}
             loop
             muted
             playsInline
-            preload="metadata"
-            poster="/assets/gallery/P4150335.webp"
+            preload={shouldLoad ? "auto" : "none"}
+            poster="/assets/videos/arrecife-poster.webp"
             aria-label="Video del Sistema Arrecifal Veracruzano"
             className="w-full h-full object-cover object-center"
           >
-            <source
-              src="/assets/videos/arrecife-veracruz-hd.mp4"
-              type="video/mp4"
-            />
+            {shouldLoad && <source src={videoSrc} type="video/mp4" />}
           </video>
         </motion.div>
       </div>

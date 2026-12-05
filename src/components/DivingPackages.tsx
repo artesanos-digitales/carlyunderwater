@@ -26,6 +26,7 @@ function PackageLoopVideo({
   title: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -33,12 +34,13 @@ function PackageLoopVideo({
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          setShouldLoad(true);
           el.play().catch(() => {});
         } else {
           el.pause();
         }
       },
-      { threshold: 0.1 }
+      { rootMargin: "320px", threshold: 0.05 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -47,17 +49,17 @@ function PackageLoopVideo({
   return (
     <video
       ref={videoRef}
-      autoPlay
+      autoPlay={shouldLoad}
       loop
       muted
       playsInline
-      preload="metadata"
+      preload={shouldLoad ? "auto" : "none"}
       poster={poster}
       style={{ objectPosition }}
       aria-label={`Video del paquete ${title}`}
       className="w-full h-full object-cover zoom-image-slow"
     >
-      <source src={src} type="video/mp4" />
+      {shouldLoad && <source src={src} type="video/mp4" />}
     </video>
   );
 }
@@ -113,7 +115,7 @@ export default function DivingPackages() {
   };
 
   return (
-    <section id="buceo" className="bg-white py-16 sm:py-24">
+    <section id="buceo" className="cv-auto bg-white py-16 sm:py-24">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Centered Editorial Header */}
         <motion.div
@@ -157,8 +159,8 @@ export default function DivingPackages() {
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#0F354D]">
                     {pkg.useVideo && pkg.video ? (
                       <PackageLoopVideo
-                        src={pkg.video}
-                        poster={pkg.image}
+                        src={`${pkg.video}?v=15-opt`}
+                        poster="/assets/videos/pkg-cumple-poster.webp"
                         objectPosition={pkg.mediaPosition || "50% 38%"}
                         title={pkg.title}
                       />

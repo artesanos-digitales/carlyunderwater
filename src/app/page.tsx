@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import TopMarqueeAndNav from "@/components/TopMarqueeAndNav";
 import HeroManta from "@/components/HeroManta";
 import DualChoiceSection from "@/components/DualChoiceSection";
@@ -10,8 +11,11 @@ import OceanComparisonSlider from "@/components/OceanComparisonSlider";
 import DivingPackages from "@/components/DivingPackages";
 import AboutAndTrust from "@/components/AboutAndTrust";
 import SunsetFooter from "@/components/SunsetFooter";
-import CartBarAndModal from "@/components/CartBarAndModal";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+
+const CartBarAndModal = dynamic(() => import("@/components/CartBarAndModal"), {
+  ssr: false,
+});
 
 export default function HomePage() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/data/catalog";
 
@@ -56,22 +56,25 @@ function ParallaxTile({
  * 3x1 bottom-left photo | (center spans 2 rows) | 3x1 bottom-right photo
  */
 export default function AscentBentoGrid() {
+  const tileRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
+    const container = tileRef.current;
+    if (!container) return;
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.play().catch(() => {});
+          setShouldLoad(true);
+          videoRef.current?.play().catch(() => {});
         } else {
-          el.pause();
+          videoRef.current?.pause();
         }
       },
-      { threshold: 0.2 }
+      { rootMargin: "320px", threshold: 0.05 }
     );
-    obs.observe(el);
+    obs.observe(container);
     return () => obs.disconnect();
   }, []);
 
@@ -106,6 +109,7 @@ export default function AscentBentoGrid() {
 
           {/* Center Hero Video Tile (6x2 on desktop, full width on mobile) */}
           <motion.div
+            ref={tileRef}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -114,15 +118,17 @@ export default function AscentBentoGrid() {
           >
             <video
               ref={videoRef}
+              autoPlay={shouldLoad}
               muted
               loop
               playsInline
-              preload="metadata"
-              poster="/assets/gallery/IMG_1689.webp"
+              preload={shouldLoad ? "auto" : "none"}
+              poster={SITE_CONFIG.heroMantaPoster}
               className="w-full h-full object-cover zoom-image-slow"
             >
-              <source src={SITE_CONFIG.heroMantaVideoMp4} type="video/mp4" />
-              <source src={SITE_CONFIG.heroMantaVideoWebm} type="video/webm" />
+              {shouldLoad && (
+                <source src={SITE_CONFIG.heroMantaVideoMp4} type="video/mp4" />
+              )}
             </video>
 
             <div

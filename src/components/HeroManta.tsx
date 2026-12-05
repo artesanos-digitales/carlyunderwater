@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { SITE_CONFIG } from "@/data/catalog";
@@ -8,11 +8,22 @@ import { SITE_CONFIG } from "@/data/catalog";
 export default function HeroManta() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+
+  // Pick mobile-optimized 960x540 stream on phones (< 768px) and 720p HD on desktop
+  useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    setVideoSrc(
+      isMobile
+        ? SITE_CONFIG.heroPortadaVideoMobileMp4
+        : SITE_CONFIG.heroPortadaVideoMp4
+    );
+  }, []);
 
   useEffect(() => {
     const v = videoRef.current;
     const section = sectionRef.current;
-    if (!v || !section) return;
+    if (!v || !section || !videoSrc) return;
 
     v.muted = true;
     v.loop = true;
@@ -31,7 +42,7 @@ export default function HeroManta() {
     v.play().catch(() => {});
 
     return () => obs.disconnect();
-  }, []);
+  }, [videoSrc]);
 
   const handleVideoEnded = () => {
     const v = videoRef.current;
@@ -49,22 +60,34 @@ export default function HeroManta() {
     >
       {/* Full-bleed horizontal video container matching blueadaptation.com (.content-over-media) */}
       <div className="relative w-full h-[78svh] sm:h-[90svh] lg:h-[95svh] min-h-[480px] sm:min-h-[540px] max-h-[980px] overflow-hidden">
-        <div className="absolute inset-0 w-full h-full">
-          <video
-            key={SITE_CONFIG.heroPortadaVideoMp4}
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            onEnded={handleVideoEnded}
-            poster="/assets/gallery/IMG_1689.webp"
-            className="w-full h-full object-cover object-center"
-          >
-            <source src={SITE_CONFIG.heroPortadaVideoMp4} type="video/mp4" />
-          </video>
-        </div>
+        {/* Instant LCP poster layer (visible at 0ms while video streams) */}
+        <img
+          src={SITE_CONFIG.heroPortadaPoster}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        {videoSrc && (
+          <div className="absolute inset-0 w-full h-full">
+            <video
+              key={videoSrc}
+              ref={videoRef}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              onEnded={handleVideoEnded}
+              poster={SITE_CONFIG.heroPortadaPoster}
+              className="w-full h-full object-cover object-center"
+            >
+              <source src={videoSrc} type="video/mp4" />
+            </video>
+          </div>
+        )}
 
         {/* Exact Blue Adaptation subtle dark gradient scrim (lets the ocean & swimmer breathe completely) */}
         <div
@@ -95,6 +118,7 @@ export default function HeroManta() {
             <img
               src="/images/brand/wordmark-white.png"
               alt="Carly Underwater"
+              fetchPriority="high"
               className="h-16 sm:h-24 lg:h-28 w-auto max-w-[82vw] object-contain drop-shadow-[0_4px_24px_rgba(4,14,24,0.45)]"
             />
           </motion.h1>

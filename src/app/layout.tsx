@@ -65,6 +65,19 @@ export default function RootLayout({
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
         <meta name="twitter:image" content={OG_IMAGE_URL} />
 
+        {/* Preload LCP hero poster & wordmark for instant first paint on mobile */}
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/videos/hero-poster.webp?v=16-hd"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/brand/wordmark-white.png"
+        />
+
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -72,7 +85,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&family=Playwrite+US+Trad:wght@300;400&family=Varela+Round&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600&family=Playwrite+US+Trad:wght@400&display=swap"
           rel="stylesheet"
         />
       </head>

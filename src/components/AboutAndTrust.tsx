@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronDown,
@@ -12,7 +13,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { GALLERY_PHOTOS, POLICIES, SITE_CONFIG } from "@/data/catalog";
-import GridMotion from "@/components/GridMotion";
+
+const GridMotion = dynamic(() => import("@/components/GridMotion"), {
+  ssr: false,
+});
 
 const TRUST_ITEMS = [
   {
@@ -146,7 +150,7 @@ export default function AboutAndTrust() {
       {/* 2. BORDERED POLICIES ACCORDION (Envíos, Cambios y Cuidados) */}
       <section
         id="politicas"
-        className="scroll-mt-24 py-16 sm:py-24 bg-white border-t border-[#E7E7E7]"
+        className="cv-auto scroll-mt-24 py-16 sm:py-24 bg-white border-t border-[#E7E7E7]"
       >
         <div className="max-w-[920px] mx-auto px-5 sm:px-8">
           <div className="text-center mb-12">

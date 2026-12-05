@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Check, ShoppingBag } from "lucide-react";
 import {
@@ -9,8 +10,11 @@ import {
   formatMXN,
 } from "@/data/catalog";
 import { useCart } from "@/context/CartContext";
-import ProductMeasureModal from "./ProductMeasureModal";
 import SwimwearRunwayGallery from "./SwimwearRunwayGallery";
+
+const ProductMeasureModal = dynamic(() => import("./ProductMeasureModal"), {
+  ssr: false,
+});
 
 export default function SwimwearShowcase() {
   const [selectedProduct, setSelectedProduct] =
@@ -58,7 +62,7 @@ export default function SwimwearShowcase() {
   };
 
   return (
-    <section id="trajes" className="bg-white pt-16 sm:pt-24 pb-0">
+    <section id="trajes" className="cv-auto bg-white pt-16 sm:pt-24 pb-0">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Centered Editorial Header (Blue Adaptation Species Spotlight cadence) */}
         <motion.div
@@ -232,15 +236,17 @@ export default function SwimwearShowcase() {
       {/* Full-Bleed Luxury Auto-Gliding Left-to-Right Studio Runway Gallery */}
       <SwimwearRunwayGallery onSelectPiece={handleSelectStudioPiece} />
 
-      {/* Product Detail + Interactive Mermaid Measure Modal */}
-      <ProductMeasureModal
-        product={selectedProduct}
-        initialPrintId={selectedPrintId}
-        onClose={() => {
-          setSelectedProduct(null);
-          setSelectedPrintId(null);
-        }}
-      />
+      {/* Product Detail + Interactive Mermaid Measure Modal (code-split, mounts on demand) */}
+      {selectedProduct && (
+        <ProductMeasureModal
+          product={selectedProduct}
+          initialPrintId={selectedPrintId}
+          onClose={() => {
+            setSelectedProduct(null);
+            setSelectedPrintId(null);
+          }}
+        />
+      )}
     </section>
   );
 }

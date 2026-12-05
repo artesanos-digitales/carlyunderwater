@@ -6,9 +6,11 @@ export const SITE_CONFIG = {
   tiktokUrl: "https://www.tiktok.com/@carly_underwater",
   tiktokHandle: "@carly_underwater",
   location: "Veracruz y Boca del Río, México",
-  heroPortadaVideoMp4: "/assets/videos/hero-portada.mp4?v=14-21-hd",
-  heroMantaVideoMp4: "/assets/videos/mantas.mp4",
-  heroMantaVideoWebm: "/assets/videos/mantas.webm",
+  heroPortadaVideoMp4: "/assets/videos/hero-portada.mp4?v=16-hd",
+  heroPortadaVideoMobileMp4: "/assets/videos/hero-portada-mobile.mp4?v=16-hd",
+  heroPortadaPoster: "/assets/videos/hero-poster.webp?v=16-hd",
+  heroMantaVideoMp4: "/assets/videos/mantas.mp4?v=16-hd",
+  heroMantaPoster: "/assets/videos/mantas-poster.webp?v=16-hd",
   marqueeItems: [
     "Trajes de baño hechos a tu medida · Estampados de tiburón ballena",
     "Envíos a todo México · Entregas locales en Veracruz y Boca del Río",
@@ -110,6 +112,8 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       { src: "/assets/products/galatea-3.webp", objectPosition: "50% 58%" },
       { src: "/assets/products/galatea-1.webp", objectPosition: "50% 52%" },
       { src: "/assets/products/galatea-6.webp", objectPosition: "50% 52%" },
+      { src: "/assets/studio/galatea-blanco-azul.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/galatea-azul-puntos.webp", objectPosition: "50% 50%", fit: "contain" },
     ],
     tagline: "Tu espíritu aventurero, hecho traje de baño.",
     description:
@@ -152,6 +156,8 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       { src: "/assets/products/altea-2.webp", objectPosition: "50% 78%" },
       { src: "/assets/products/altea-1.webp", objectPosition: "50% 62%" },
       { src: "/assets/products/altea-3.webp", objectPosition: "50% 64%" },
+      { src: "/assets/studio/altea-blanco-azul.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/altea-azul-puntos.webp", objectPosition: "50% 50%", fit: "contain" },
     ],
     tagline: "Para disfrutar la brisa, la sal y el sol.",
     description:
@@ -223,11 +229,11 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
     defaultPrintId: "puntos-oceano",
     printImageIndex: {
       "puntos-oceano": 0,   // calipso-2.webp (Diseño azul)
-      "siluetas-espuma": 3, // ref-tela-blanca.webp (Referencia Diseño blanco)
+      "siluetas-espuma": 3, // calipso-blanco-azul.webp (Diseño blanco)
     },
     studioImages: {
       "puntos-oceano": "/assets/studio/calipso-azul-puntos.webp",
-      "siluetas-espuma": "/images/brand/ref-tela-blanca.webp",
+      "siluetas-espuma": "/assets/studio/calipso-blanco-azul.webp",
     },
     // Foto 6 solicitada por el usuario como primera vista (junto a la tabla de paddle)
     defaultImage: "/assets/products/calipso-2.webp",
@@ -239,7 +245,8 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       { src: "/assets/products/calipso-2.webp", objectPosition: "44% 85%" },
       { src: "/assets/products/calipso-3.webp", objectPosition: "50% 70%" },
       { src: "/assets/products/calipso-1.webp", objectPosition: "50% 68%" },
-      { src: "/images/brand/ref-tela-blanca.webp", objectPosition: "50% 50%" },
+      { src: "/assets/studio/calipso-blanco-azul.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/calipso-azul-puntos.webp", objectPosition: "50% 50%", fit: "contain" },
     ],
     tagline: "Un poquito de sirena en cada salida al mar.",
     description:
@@ -290,6 +297,8 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       { src: "/assets/products/estela-1.webp", objectPosition: "50% 60%" },
       { src: "/assets/products/estela-2.webp", objectPosition: "50% 58%" },
       { src: "/assets/products/estela-3.webp", objectPosition: "50% 64%" },
+      { src: "/assets/studio/estela-blanco-azul.webp", objectPosition: "50% 50%", fit: "contain" },
+      { src: "/assets/studio/estela-azul-puntos.webp", objectPosition: "50% 50%", fit: "contain" },
     ],
     tagline: "Dos estilos de mar en un mismo traje.",
     description:
@@ -325,10 +334,6 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       "siluetas-espuma": "/assets/studio/nerea-blanco-azul-lisa.webp",
       "puntos-oceano": "/assets/studio/nerea-azul-puntos-lisa.webp",
     },
-    studioBackImages: {
-      "siluetas-espuma": "/assets/studio/nerea-blanco-azul.webp",
-      "puntos-oceano": "/assets/studio/nerea-azul-puntos.webp",
-    },
     defaultImage: "/assets/products/nerea-2.webp",
     defaultPosition: "50% 34%",
     hoverImage: "/assets/products/nerea-3.webp",
@@ -338,9 +343,7 @@ export const SWIMWEAR_PRODUCTS: SwimwearProduct[] = [
       { src: "/assets/products/nerea-1.webp", objectPosition: "50% 44%" },
       { src: "/assets/products/nerea-2.webp", objectPosition: "50% 34%" },
       { src: "/assets/studio/nerea-azul-puntos-lisa.webp", objectPosition: "50% 50%", fit: "contain" },
-      { src: "/assets/studio/nerea-azul-puntos.webp", objectPosition: "50% 50%", fit: "contain" },
       { src: "/assets/studio/nerea-blanco-azul-lisa.webp", objectPosition: "50% 50%", fit: "contain" },
-      { src: "/assets/studio/nerea-blanco-azul.webp", objectPosition: "50% 50%", fit: "contain" },
     ],
     tagline: "Un toque de mar para acompañar tus aventuras.",
     description:

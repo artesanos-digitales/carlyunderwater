@@ -328,10 +328,10 @@ export default function ProductMeasureModal({
                         setImgIdx(i);
                       }}
                       aria-label={`Ver foto ${i + 1}`}
-                      className={`size-13 rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-150 cursor-pointer ${
+                      className={`size-12 sm:size-13 rounded-xl overflow-hidden shrink-0 border-2 transition-all duration-150 cursor-pointer ${
                         photo.fit === "contain" ? "bg-white p-1" : ""
                       } ${
-                        !studioPreviewSrc && i === imgIdx
+                        (displayedStudioSrc ? photo.src === displayedStudioSrc : i === imgIdx)
                           ? "border-[#0E7C8D] scale-105 shadow-sm"
                           : photo.fit === "contain"
                             ? "border-[#E7E7E7] opacity-85 hover:opacity-100"
@@ -384,9 +384,10 @@ export default function ProductMeasureModal({
                         onClick={() => {
                           setPrintId("puntos-oceano");
                           setStudioFlipped(false);
-                          setStudioPreviewSrc(
-                            product.studioImages?.["puntos-oceano"] ?? null
-                          );
+                          const src = product.studioImages?.["puntos-oceano"] ?? null;
+                          setStudioPreviewSrc(src);
+                          const idx = src ? product.gallery.findIndex((p) => p.src === src) : -1;
+                          if (idx >= 0) setImgIdx(idx);
                         }}
                         className={`group relative rounded-xl overflow-hidden border-2 transition-all cursor-pointer text-left ${
                           printId === "puntos-oceano"
@@ -398,12 +399,7 @@ export default function ProductMeasureModal({
                           <img
                             src="/assets/studio/nerea-azul-puntos-lisa.webp"
                             alt="Nerea Diseño azul"
-                            className="w-full h-full object-contain transition-all duration-300 group-hover:opacity-0 group-hover:scale-106"
-                          />
-                          <img
-                            src="/assets/studio/nerea-azul-puntos.webp"
-                            alt="Nerea Diseño azul · vista 180° con cruce"
-                            className="pointer-events-none absolute inset-0 w-full h-full object-contain p-2 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:scale-106"
+                            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-106"
                           />
                         </div>
                         <div className="px-2.5 py-1.5 bg-white flex items-center justify-between gap-1">
@@ -423,9 +419,10 @@ export default function ProductMeasureModal({
                         onClick={() => {
                           setPrintId("siluetas-espuma");
                           setStudioFlipped(false);
-                          setStudioPreviewSrc(
-                            product.studioImages?.["siluetas-espuma"] ?? null
-                          );
+                          const src = product.studioImages?.["siluetas-espuma"] ?? null;
+                          setStudioPreviewSrc(src);
+                          const idx = src ? product.gallery.findIndex((p) => p.src === src) : -1;
+                          if (idx >= 0) setImgIdx(idx);
                         }}
                         className={`group relative rounded-xl overflow-hidden border-2 transition-all cursor-pointer text-left ${
                           printId === "siluetas-espuma"
@@ -437,12 +434,7 @@ export default function ProductMeasureModal({
                           <img
                             src="/assets/studio/nerea-blanco-azul-lisa.webp"
                             alt="Nerea Diseño blanco"
-                            className="w-full h-full object-contain transition-all duration-300 group-hover:opacity-0 group-hover:scale-106"
-                          />
-                          <img
-                            src="/assets/studio/nerea-blanco-azul.webp"
-                            alt="Nerea Diseño blanco · vista 180° con cruce"
-                            className="pointer-events-none absolute inset-0 w-full h-full object-contain p-2 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:scale-106"
+                            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-106"
                           />
                         </div>
                         <div className="px-2.5 py-1.5 bg-white flex items-center justify-between gap-1">
@@ -523,11 +515,12 @@ export default function ProductMeasureModal({
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        onClick={() =>
-                          setStudioPreviewSrc(
-                            product.studioImages?.["siluetas-espuma"] ?? null
-                          )
-                        }
+                        onClick={() => {
+                          const src = product.studioImages?.["siluetas-espuma"] ?? null;
+                          setStudioPreviewSrc(src);
+                          const idx = src ? product.gallery.findIndex((p) => p.src === src) : -1;
+                          if (idx >= 0) setImgIdx(idx);
+                        }}
                         className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           studioPreviewSrc ===
                           product.studioImages?.["siluetas-espuma"]
@@ -544,11 +537,12 @@ export default function ProductMeasureModal({
                       </button>
                       <button
                         type="button"
-                        onClick={() =>
-                          setStudioPreviewSrc(
-                            product.studioImages?.["puntos-oceano"] ?? null
-                          )
-                        }
+                        onClick={() => {
+                          const src = product.studioImages?.["puntos-oceano"] ?? null;
+                          setStudioPreviewSrc(src);
+                          const idx = src ? product.gallery.findIndex((p) => p.src === src) : -1;
+                          if (idx >= 0) setImgIdx(idx);
+                        }}
                         className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                           studioPreviewSrc ===
                           product.studioImages?.["puntos-oceano"]
@@ -584,6 +578,12 @@ export default function ProductMeasureModal({
                               const studioSrc = product.studioImages?.[pr.id];
                               if (studioSrc) {
                                 setStudioPreviewSrc(studioSrc);
+                                const studioIdx = product.gallery.findIndex(
+                                  (p) => p.src === studioSrc
+                                );
+                                if (studioIdx >= 0) {
+                                  setImgIdx(studioIdx);
+                                }
                               } else {
                                 setStudioPreviewSrc(null);
                                 const mappedIdx =
@@ -664,8 +664,9 @@ export default function ProductMeasureModal({
                       <div className="sm:col-span-6 flex flex-col items-center">
                         <div className="relative aspect-[407/630] w-[185px] sm:w-[196px]">
                           <img
-                            src="/images/brand/mermaid-guide-clean.png"
+                            src="/images/brand/mermaid-guide-clean.webp"
                             alt="Guía de medidas sirena frente y perfil"
+                            decoding="async"
                             className="w-full h-full object-contain select-none"
                           />
                           {(Object.keys(MEASURE_META) as MeasureField[]).map(

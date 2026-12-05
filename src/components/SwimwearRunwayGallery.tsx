@@ -53,6 +53,14 @@ const STUDIO_PIECES: StudioPiece[] = [
     image: "/assets/studio/calipso-azul-puntos.webp",
   },
   {
+    id: "calipso-blanca",
+    productId: "calipso",
+    name: "Calipso",
+    designLabel: "Diseño blanco",
+    printId: "siluetas-espuma",
+    image: "/assets/studio/calipso-blanco-azul.webp",
+  },
+  {
     id: "altea-blanca",
     productId: "altea",
     name: "Altea",
@@ -72,10 +80,9 @@ const STUDIO_PIECES: StudioPiece[] = [
     id: "nerea-blanca",
     productId: "nerea",
     name: "Nerea",
-    designLabel: "Diseño blanco · Doble uso 180°",
+    designLabel: "Diseño blanco",
     printId: "siluetas-espuma",
     image: "/assets/studio/nerea-blanco-azul-lisa.webp",
-    hoverImage: "/assets/studio/nerea-blanco-azul.webp",
   },
   {
     id: "naia-azul",
@@ -106,10 +113,9 @@ const STUDIO_PIECES: StudioPiece[] = [
     id: "nerea-azul",
     productId: "nerea",
     name: "Nerea",
-    designLabel: "Diseño azul · Doble uso 180°",
+    designLabel: "Diseño azul",
     printId: "puntos-oceano",
     image: "/assets/studio/nerea-azul-puntos-lisa.webp",
-    hoverImage: "/assets/studio/nerea-azul-puntos.webp",
   },
 ];
 
@@ -231,6 +237,7 @@ export default function SwimwearRunwayGallery({ onSelectPiece }: Props) {
                     src={piece.image}
                     alt={`${piece.name} · ${piece.designLabel}`}
                     loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-contain transition-all duration-700 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.07] ${
                       piece.hoverImage ? "group-hover:opacity-0" : ""
                     }`}

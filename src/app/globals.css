@@ -432,3 +432,9 @@ body {
     transform: none !important;
   }
 }
+
+/* Skip offscreen layout & paint work on heavy lower sections for silky mobile performance */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
