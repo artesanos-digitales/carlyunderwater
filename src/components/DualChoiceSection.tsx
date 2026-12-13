@@ -58,7 +58,7 @@ export default function DualChoiceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative block aspect-[4/4.8] sm:aspect-[4/4.5] overflow-hidden bg-[#0E7C8D] focus:outline-none"
+            className="group relative block aspect-[4/3.8] sm:aspect-[4/4.5] overflow-hidden bg-[#0E7C8D] focus:outline-none"
           >
             <img
               src="/assets/products/galatea-4.webp"
@@ -87,7 +87,7 @@ export default function DualChoiceSection() {
             />
 
             {/* Top + bottom editorial layout inside flex-between so labels never collide */}
-            <div className="relative z-10 h-full min-h-[460px] sm:min-h-[520px] p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-white">
+            <div className="relative z-10 h-full min-h-[340px] sm:min-h-[520px] p-5 sm:p-8 lg:p-10 flex flex-col justify-between text-white">
               <div>
                 <span className="inline-block bg-[#071B29]/45 backdrop-blur-xs px-3 py-1 font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-white/95">
                   01 · Colección a medida
@@ -121,7 +121,7 @@ export default function DualChoiceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative block aspect-[4/4.8] sm:aspect-[4/4.5] overflow-hidden bg-[#0F354D] focus:outline-none"
+            className="group relative block aspect-[4/3.8] sm:aspect-[4/4.5] overflow-hidden bg-[#0F354D] focus:outline-none"
           >
             <img
               src="/assets/gallery/IMG_1689.webp"
@@ -148,7 +148,7 @@ export default function DualChoiceSection() {
               }}
             />
 
-            <div className="relative z-10 h-full min-h-[460px] sm:min-h-[520px] p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-white">
+            <div className="relative z-10 h-full min-h-[340px] sm:min-h-[520px] p-5 sm:p-8 lg:p-10 flex flex-col justify-between text-white">
               <div>
                 <span className="inline-block bg-[#071B29]/45 backdrop-blur-xs px-3 py-1 font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-white/95">
                   02 · Sistema Arrecifal Veracruzano

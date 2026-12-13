@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Minus, Plus, RotateCw, X } from "lucide-react";
 import { SwimwearProduct, formatMXN } from "@/data/catalog";
@@ -92,6 +93,20 @@ export default function ProductMeasureModal({
   });
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!product) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [product]);
 
   useEffect(() => {
     if (product) {
@@ -185,7 +200,9 @@ export default function ProductMeasureModal({
       : studioPreviewSrc;
   const isContainPhoto = Boolean(displayedStudioSrc || currentPhoto?.fit === "contain");
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {product && currentPhoto && (
         <motion.div
@@ -193,36 +210,67 @@ export default function ProductMeasureModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0B2540]/65 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#0B2540]/65 backdrop-blur-sm"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 14 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 36 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label={product.name}
             className={`relative w-full ${
-              product.isCustomSized ? "max-w-5xl" : "max-w-4xl"
-            } max-h-[92dvh] overflow-y-auto rounded-3xl bg-[#FFFDF9] shadow-2xl border border-white/70`}
+              product.isCustomSized ? "sm:max-w-5xl" : "sm:max-w-4xl"
+            } max-h-[92dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl bg-[#FFFDF9] shadow-2xl border border-white/70`}
           >
-            {/* Close Button */}
+            {/* Mobile Sticky Header Bar (never overlaps content on phones) */}
+            <div className="sm:hidden shrink-0 flex items-center justify-between gap-3 px-4 py-3 bg-[#FFFDF9] border-b border-[#0B3D6E]/10">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#0B7A8F] truncate">
+                  {product.categoryLabel}
+                </p>
+                <div className="flex items-baseline gap-2">
+                  <h3 className="text-lg font-extrabold text-[#0B3D6E] leading-tight truncate">
+                    {product.name}
+                  </h3>
+                  <span className="text-sm font-extrabold text-[#0E7C8D] tabular-nums shrink-0">
+                    {formatMXN(
+                      product.isCustomSized
+                        ? product.price
+                        : product.price * qty
+                    )}{" "}
+                    MXN
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Cerrar producto"
+                className="size-11 shrink-0 rounded-full bg-[#EEF7F9] text-[#0B3D6E] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            {/* Desktop Floating Close Button */}
             <button
+              type="button"
               onClick={onClose}
               aria-label="Cerrar producto"
-              className="sticky sm:absolute top-3 right-3 ml-auto mr-3 mt-3 sm:m-0 z-30 size-11 rounded-full bg-white/95 hover:bg-[#EEF7F9] text-[#0B3D6E] flex items-center justify-center shadow-md transition-transform duration-200 hover:rotate-90 cursor-pointer"
+              className="hidden sm:flex absolute top-4 right-4 z-30 size-11 rounded-full bg-white/95 hover:bg-[#EEF7F9] text-[#0B3D6E] items-center justify-center shadow-md transition-transform duration-200 hover:rotate-90 cursor-pointer"
             >
               <X className="size-5" />
             </button>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-4 sm:p-8 pt-2 sm:pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] items-start">
+            <div className="flex-1 overflow-y-auto overscroll-contain grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 p-4 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] items-start">
               {/* Left Column: Centered Swimwear Gallery (+ Isolated Studio Preview on design selection) */}
               <div className="lg:col-span-5 flex flex-col">
                 <div
-                  className={`relative aspect-[4/4.3] rounded-2xl overflow-hidden ${
+                  className={`relative aspect-[4/3.6] sm:aspect-[4/4.3] rounded-2xl overflow-hidden ${
                     isContainPhoto
                       ? "bg-white border border-[#E7E7E7]"
                       : "bg-[#EEF7F9]"
@@ -857,6 +905,7 @@ export default function ProductMeasureModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

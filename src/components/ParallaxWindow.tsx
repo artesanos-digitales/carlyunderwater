@@ -21,7 +21,7 @@ export default function ParallaxWindow({
   objectPosition = "50% 50%",
   eyebrow,
   scriptTitle,
-  heightClass = "h-[54vh] sm:h-[72vh] lg:h-[86vh] min-h-[380px] sm:min-h-[460px] max-h-[860px]",
+  heightClass = "h-[44vh] sm:h-[72vh] lg:h-[86vh] min-h-[300px] sm:min-h-[460px] max-h-[860px]",
 }: Props) {
   return (
     <section

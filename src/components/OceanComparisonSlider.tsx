@@ -14,13 +14,13 @@ export default function OceanComparisonSlider() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [videoSrc, setVideoSrc] = useState(
-    "/assets/videos/arrecife-veracruz-hd.mp4?v=15-opt"
+    "/assets/videos/arrecife-veracruz-hd.mp4?v=17-ff"
   );
 
   useEffect(() => {
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
     if (isMobile) {
-      setVideoSrc("/assets/videos/arrecife-veracruz-mobile.mp4?v=15-opt");
+      setVideoSrc("/assets/videos/arrecife-veracruz-mobile.mp4?v=17-ff");
     }
   }, []);
 

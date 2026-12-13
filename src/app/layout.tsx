@@ -69,7 +69,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/assets/videos/hero-poster.webp?v=16-hd"
+          href="/assets/videos/hero-poster.webp?v=17-ff"
           fetchPriority="high"
         />
         <link

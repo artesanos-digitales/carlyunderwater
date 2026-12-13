@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Minus, Plus, Trash2, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
@@ -33,6 +34,7 @@ export default function CartBarAndModal() {
   } = useCart();
 
   const [deliveryMode, setDeliveryMode] = useState<"envio" | "local">("envio");
+  const [mounted, setMounted] = useState(false);
   const [customer, setCustomer] = useState({
     nombre: "",
     apellido: "",
@@ -44,12 +46,21 @@ export default function CartBarAndModal() {
   });
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
     if (!isCartOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeCart();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [isCartOpen, closeCart]);
 
   const hasNerea = items.some((i) => i.productId === "nerea");
@@ -140,12 +151,14 @@ export default function CartBarAndModal() {
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="flex -space-x-2 shrink-0">
-                  {items.slice(0, 3).map((item) => (
+                  {items.slice(0, 3).map((item, idx) => (
                     <img
                       key={item.uid}
                       src={item.image}
                       alt={item.name}
-                      className="size-10 rounded-full object-cover object-[50%_68%] border-2 border-[#0B3D6E] bg-white"
+                      className={`size-9 sm:size-10 rounded-full object-cover object-[50%_68%] border-2 border-[#0B3D6E] bg-white ${
+                        idx === 2 ? "hidden sm:block" : ""
+                      }`}
                     />
                   ))}
                 </div>
@@ -166,7 +179,7 @@ export default function CartBarAndModal() {
               <button
                 type="button"
                 onClick={openCart}
-                className="btn-wave px-5 py-2.5 rounded-full bg-[#0E7C8D] hover:bg-[#4FA0B2] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shrink-0 shadow-md cursor-pointer"
+                className="btn-wave px-4 sm:px-5 py-2.5 min-h-[44px] rounded-full bg-[#0E7C8D] hover:bg-[#4FA0B2] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shrink-0 whitespace-nowrap shadow-md cursor-pointer"
               >
                 <BeachToteIcon className="size-4" />
                 <span>Ver carrito</span>
@@ -176,25 +189,30 @@ export default function CartBarAndModal() {
         )}
       </AnimatePresence>
 
-      {/* TWO-COLUMN CHECKOUT CART MODAL */}
-      <AnimatePresence>
-        {isCartOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeCart}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0B2540]/65 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 22 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 14 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              onClick={(e) => e.stopPropagation()}
-              data-lenis-prevent
-              className="relative w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-3xl bg-[#FFFDF9] shadow-2xl border border-white/70"
-            >
+      {/* TWO-COLUMN CHECKOUT CART MODAL (portaled to body as mobile bottom sheet) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {isCartOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={closeCart}
+                className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#0B2540]/65 backdrop-blur-sm"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 36 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 24 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  onClick={(e) => e.stopPropagation()}
+                  data-lenis-prevent
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Tu carrito de pedido"
+                  className="relative w-full sm:max-w-5xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl bg-[#FFFDF9] shadow-2xl border border-white/70"
+                >
               {/* Modal Top Bar */}
               <div className="sticky top-0 z-20 flex items-center justify-between px-6 sm:px-8 py-4 bg-[#FFFDF9]/96 backdrop-blur-md border-b border-[#0B3D6E]/10">
                 <div className="flex items-center gap-3">
@@ -617,10 +635,12 @@ export default function CartBarAndModal() {
                   </form>
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }

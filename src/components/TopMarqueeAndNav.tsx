@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { SITE_CONFIG } from "@/data/catalog";
@@ -20,7 +21,12 @@ const DRAWER_LINKS = [
 export default function TopMarqueeAndNav() {
   const [isSolid, setIsSolid] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { totalItems, openCart } = useCart();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,11 +39,16 @@ export default function TopMarqueeAndNav() {
 
   useEffect(() => {
     if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setDrawerOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [drawerOpen]);
 
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
@@ -157,26 +168,31 @@ export default function TopMarqueeAndNav() {
         </div>
       </header>
 
-      {/* Slide-out Editorial Navigation Drawer (clean links only) */}
-      <AnimatePresence>
-        {drawerOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={() => setDrawerOpen(false)}
-            className="fixed inset-0 z-50 bg-[#071B29]/45 backdrop-blur-[2px]"
-          >
-            <motion.aside
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              data-lenis-prevent
-              className="w-full max-w-sm h-full bg-white text-[#0F354D] flex flex-col justify-between p-8 sm:p-10 shadow-2xl overflow-y-auto"
-            >
+      {/* Slide-out Editorial Navigation Drawer (portaled to body for reliable mobile layering) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {drawerOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                onClick={() => setDrawerOpen(false)}
+                className="fixed inset-0 z-50 bg-[#071B29]/45 backdrop-blur-[2px]"
+              >
+                <motion.aside
+                  initial={{ x: "-100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "-100%" }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  data-lenis-prevent
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Menú de navegación"
+                  className="w-[86vw] max-w-sm h-[100dvh] bg-white text-[#0F354D] flex flex-col justify-between p-6 sm:p-10 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl overflow-y-auto overscroll-contain"
+                >
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-[#E7E7E7]">
                   <div className="flex items-center gap-2.5">
@@ -246,10 +262,12 @@ export default function TopMarqueeAndNav() {
                   </a>
                 </div>
               </div>
-            </motion.aside>
-          </motion.div>
+                </motion.aside>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Calendar,
@@ -67,6 +68,7 @@ function PackageLoopVideo({
 export default function DivingPackages() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [bookingPkg, setBookingPkg] = useState<DivingPackage | null>(null);
+  const [mounted, setMounted] = useState(false);
   const [form, setForm] = useState({
     nombre: "",
     fecha: "",
@@ -76,12 +78,21 @@ export default function DivingPackages() {
   });
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
     if (!bookingPkg) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setBookingPkg(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [bookingPkg]);
 
   const handleReserveSubmit = (e: React.FormEvent) => {
@@ -115,7 +126,7 @@ export default function DivingPackages() {
   };
 
   return (
-    <section id="buceo" className="cv-auto bg-white py-16 sm:py-24">
+    <section id="buceo" className="bg-white py-14 sm:py-24">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Centered Editorial Header */}
         <motion.div
@@ -159,7 +170,7 @@ export default function DivingPackages() {
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#0F354D]">
                     {pkg.useVideo && pkg.video ? (
                       <PackageLoopVideo
-                        src={`${pkg.video}?v=15-opt`}
+                        src={`${pkg.video}?v=17-ff`}
                         poster="/assets/videos/pkg-cumple-poster.webp"
                         objectPosition={pkg.mediaPosition || "50% 38%"}
                         title={pkg.title}
@@ -290,25 +301,30 @@ export default function DivingPackages() {
         </div>
       </div>
 
-      {/* Diving Reservation Modal -> Direct to WhatsApp */}
-      <AnimatePresence>
-        {bookingPkg && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setBookingPkg(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071B29]/60 backdrop-blur-xs"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              onClick={(e) => e.stopPropagation()}
-              data-lenis-prevent
-              className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto bg-white shadow-2xl border border-[#E7E7E7]"
-            >
+      {/* Diving Reservation Modal -> Direct to WhatsApp (portaled to body for reliable mobile open) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {bookingPkg && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setBookingPkg(null)}
+                className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#071B29]/60 backdrop-blur-xs"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 32 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 20 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  onClick={(e) => e.stopPropagation()}
+                  data-lenis-prevent
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={`Reservar ${bookingPkg.title}`}
+                  className="relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-none bg-white shadow-2xl border border-[#E7E7E7]"
+                >
               {/* Header */}
               <div className="relative h-36 bg-[#0F354D] overflow-hidden">
                 <img
@@ -433,10 +449,12 @@ export default function DivingPackages() {
                   <span>Confirmar por WhatsApp</span>
                 </button>
               </form>
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

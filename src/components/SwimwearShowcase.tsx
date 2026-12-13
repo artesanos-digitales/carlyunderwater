@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Check, ShoppingBag } from "lucide-react";
 import {
@@ -10,11 +9,8 @@ import {
   formatMXN,
 } from "@/data/catalog";
 import { useCart } from "@/context/CartContext";
+import ProductMeasureModal from "./ProductMeasureModal";
 import SwimwearRunwayGallery from "./SwimwearRunwayGallery";
-
-const ProductMeasureModal = dynamic(() => import("./ProductMeasureModal"), {
-  ssr: false,
-});
 
 export default function SwimwearShowcase() {
   const [selectedProduct, setSelectedProduct] =
@@ -62,15 +58,15 @@ export default function SwimwearShowcase() {
   };
 
   return (
-    <section id="trajes" className="cv-auto bg-white pt-16 sm:pt-24 pb-0">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+    <section id="trajes" className="bg-white pt-14 sm:pt-24 pb-0">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Centered Editorial Header (Blue Adaptation Species Spotlight cadence) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.65 }}
-          className="text-center max-w-[680px] mx-auto mb-12 sm:mb-16"
+          className="text-center max-w-[680px] mx-auto mb-10 sm:mb-16"
         >
           <h2 className="editorial-h2">Trajes de Baño</h2>
           <p className="editorial-body mt-4">
@@ -80,7 +76,7 @@ export default function SwimwearShowcase() {
         </motion.div>
 
         {/* Gallery-Grade Sharp-Edged Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-12 sm:gap-y-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-10 sm:gap-y-16">
           {SWIMWEAR_PRODUCTS.map((product, index) => (
             <motion.article
               key={product.id}
@@ -93,10 +89,10 @@ export default function SwimwearShowcase() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               onClick={() => openProduct(product)}
-              className="gallery-card-hover group flex flex-col cursor-pointer"
+              className="gallery-card-hover group flex flex-col cursor-pointer active:opacity-95"
             >
-              {/* Full-bleed 3:4 Sharp Gallery Photo Frame */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EEF7F9]">
+              {/* Full-bleed Sharp Gallery Photo Frame (compact 4:4.5 on phones so CTA is visible without extra scroll) */}
+              <div className="relative aspect-[4/4.5] sm:aspect-[3/4] w-full overflow-hidden bg-[#EEF7F9]">
                 {/* Default View */}
                 <img
                   src={product.defaultImage}
@@ -236,17 +232,15 @@ export default function SwimwearShowcase() {
       {/* Full-Bleed Luxury Auto-Gliding Left-to-Right Studio Runway Gallery */}
       <SwimwearRunwayGallery onSelectPiece={handleSelectStudioPiece} />
 
-      {/* Product Detail + Interactive Mermaid Measure Modal (code-split, mounts on demand) */}
-      {selectedProduct && (
-        <ProductMeasureModal
-          product={selectedProduct}
-          initialPrintId={selectedPrintId}
-          onClose={() => {
-            setSelectedProduct(null);
-            setSelectedPrintId(null);
-          }}
-        />
-      )}
+      {/* Product Detail + Interactive Mermaid Measure Modal (portaled to body for reliable mobile open) */}
+      <ProductMeasureModal
+        product={selectedProduct}
+        initialPrintId={selectedPrintId}
+        onClose={() => {
+          setSelectedProduct(null);
+          setSelectedPrintId(null);
+        }}
+      />
     </section>
   );
 }

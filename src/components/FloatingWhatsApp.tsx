@@ -36,14 +36,14 @@ export default function FloatingWhatsApp() {
       animate={{
         scale: 1,
         opacity: 1,
-        bottom: totalItems > 0 ? 88 : 24,
+        bottom: totalItems > 0 ? 88 : 18,
       }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ scale: 1.08 }}
       whileTap={{ scale: 0.95 }}
-      className="fixed right-5 z-40 size-13 rounded-full bg-[#25D366] hover:bg-[#1ebe5c] text-white shadow-[0_10px_28px_rgba(15,53,77,0.28)] flex items-center justify-center transition-colors"
+      className="fixed right-3.5 sm:right-5 z-30 size-12 sm:size-13 rounded-full bg-[#25D366] hover:bg-[#1ebe5c] text-white shadow-[0_10px_28px_rgba(15,53,77,0.28)] flex items-center justify-center transition-colors"
     >
-      <WhatsAppIcon className="size-7" />
+      <WhatsAppIcon className="size-6 sm:size-7" />
     </motion.a>
   );
 }

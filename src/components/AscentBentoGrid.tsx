@@ -96,7 +96,7 @@ export default function AscentBentoGrid() {
         </motion.div>
 
         {/* Exact Blue Adaptation 12-col asymmetric bento layout */}
-        <div className="grid grid-cols-2 md:grid-cols-12 auto-rows-[200px] sm:auto-rows-[250px] lg:auto-rows-[290px] gap-4 sm:gap-6 lg:gap-7">
+        <div className="grid grid-cols-2 md:grid-cols-12 auto-rows-[185px] sm:auto-rows-[250px] lg:auto-rows-[290px] gap-3 sm:gap-6 lg:gap-7">
           {/* Top-Left (3x1) */}
           <ParallaxTile
             src="/assets/products/galatea-7.webp"

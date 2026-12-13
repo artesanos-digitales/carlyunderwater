@@ -150,7 +150,7 @@ export default function AboutAndTrust() {
       {/* 2. BORDERED POLICIES ACCORDION (Envíos, Cambios y Cuidados) */}
       <section
         id="politicas"
-        className="cv-auto scroll-mt-24 py-16 sm:py-24 bg-white border-t border-[#E7E7E7]"
+        className="scroll-mt-24 py-14 sm:py-24 bg-white border-t border-[#E7E7E7]"
       >
         <div className="max-w-[920px] mx-auto px-5 sm:px-8">
           <div className="text-center mb-12">
